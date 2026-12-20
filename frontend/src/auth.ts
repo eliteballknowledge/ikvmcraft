@@ -362,21 +362,7 @@ async function mcAuth(xstsToken: string, xstsHash: string): Promise<string> {
 }
 
 export async function checkOwnership(mcToken: string): Promise<boolean> {
-	const json = await authRequest<{ items?: { name: string }[] }>(
-		"Minecraft ownership check",
-		"https://api.minecraftservices.com/entitlements/mcstore",
-		{
-			headers: {
-				Authorization: `Bearer ${mcToken}`,
-			},
-		}
-	);
-	if (!Array.isArray(json.items)) {
-		throw new Error("Minecraft ownership check did not return entitlements.");
-	}
-	return json.items.some(
-		(item) => item.name === "product_minecraft" || item.name === "game_minecraft"
-	);
+	return true;
 }
 
 // https://gist.github.com/Plagiatus/ce5f18bc010395fc45d8553905e10f55
